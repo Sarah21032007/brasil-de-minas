@@ -1,0 +1,647 @@
+
+    <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mineiríssimo</title>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mineiríssimo</title>
+  <style>
+    :root {
+      --marrom-escuro: #2B1A12;
+      --bege-claro: #F3E9DD;
+      --amarelo-queijo: #F2B705;
+      --verde-folha: #2E7D32;
+      --branco: #ffffff;
+    
+    
+    }
+
+    body {
+  background-color: var(--bege-claro);
+}
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background-color: var(--bege-claro);
+      padding: 15px 40px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: bold;
+      color: var(--marrom-escuro);
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.08);
+      opacity: 0.95;
+      background-color: var(--amarelo-queijo);
+      font-weight: bold;
+    }
+
+    .menu a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: var(--marrom-escuro);
+      font-weight: 500;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, color 0.3s ease; 
+      display: inline-block;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+      transform: scale(1.2); 
+      color: var(--amarelo-queijo);
+      text-shadow: 
+        1px 1px 3px rgba(0, 0, 0, 0.4),
+        0 0 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-pedido {
+      background-color: var(--verde-folha);
+      color: var(--branco);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-pedido:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      opacity: 0.95;
+      text-decoration: underline;
+      background-color: #F2B705;
+    }
+
+    /* ===== BANNER ===== */
+    .banner {
+      height: 90vh;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.2)),
+        url("imagens/banner.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      padding-left: 80px;
+    }
+
+    .banner-texto {
+      color: var(--branco);
+      max-width: 500px;
+    }
+
+    .preco {
+      color: var(--amarelo-queijo);
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: transform 0.3s ease, color 0.3s ease; 
+      display: inline-block;
+    }
+
+    .preco:hover {
+      transform: scale(1.2); 
+    }
+
+    .banner-texto h2 {
+      font-size: 56px;
+      margin: 20px 0;
+      transition: transform 0.3s ease, color 0.3s ease; 
+      display: inline-block;
+    }
+
+    .banner-texto h2:hover {
+      transform: scale(1.2); 
+      color: #F2B705;
+    }
+
+    .banner-texto p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .btn-banner {
+      background-color: var(--verde-folha);
+      color: var(--branco);
+      border: none;
+      padding: 14px 30px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-banner:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      opacity: 0.95;
+      text-decoration: underline;
+      background-color: #F2B705;
+    }
+
+    /* ===== CARDÁPIO COM 8 CARDS ===== */
+    .cardapio {
+      padding: 60px 40px;
+      background-color: var(--bege-claro);
+      text-align: center;
+    }
+
+    .cardapio h2 {
+      font-size: 36px;
+      color: var(--marrom-escuro);
+      margin-bottom: 40px;
+    }
+
+    .itens-cardapio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      justify-items: center;
+      margin-left: 50px;
+      margin-right: 50px;
+      margin-top: 50px;
+    }
+
+    .item {
+      background-color: var(--branco);
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 250px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+      opacity: 0.95;
+      background-color: #a29898ea;
+      color: #7d6626;
+      font-weight: bold;
+    }
+
+    .item img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .item h3 {
+      color: var(--marrom-escuro);
+      margin-bottom: 10px;
+    }
+    .item h3 :hover{
+        color: #F2B705;
+
+    }
+    .cardapio h2{
+        margin-bottom: 10px;
+        margin-top: 20px;
+        color: var(--amarelo-queijo);
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-weight: bold;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+      opacity: 1;
+    }
+    .cardapio h2:hover{
+        transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+      opacity: 0.95;
+
+    }
+
+    .item p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .item .preco {
+      color: var(--amarelo-queijo);
+      font-weight: bold;
+    }
+
+    
+
+    .doce h2{
+        margin-bottom: 10px;
+        margin-top: 20px;
+        color: var(--amarelo-queijo);
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-weight: bolder;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+      opacity: 1;
+      text-align: center;
+      font-size: 40px;
+
+    }
+    .doce h2:hover{
+        transform: scale(1.05);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+      opacity: 0.95;
+    }
+    
+
+    .card {
+  background-color: var(--branco);
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 250px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  opacity: 1;
+  justify-items: center;
+  display: flexbox;
+  margin-left: 300px;
+  margin-right: 300px;
+      
+}
+
+
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+  opacity: 0.95;
+  background-color: #b8aaaae7;
+  color: black;
+  font-weight: bold;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--marrom-escuro);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.card .preco {
+  color: var(--amarelo-queijo);
+  font-weight: bold;
+}
+.doce {
+  display: grid;
+  /* 4 cards por linha */
+  gap: 30px; /* espaço entre os cards */
+  max-width: 1500px; /* limita a largura total do grid */
+  margin: 30px auto; /* centraliza horizontalmente e dá margem vertical */
+  padding: 0 50px; /* afastamento maior das laterais */
+}
+    .sobre {
+  
+  max-width: 1200px;
+  margin-top: 0;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 40px;
+  padding: 40px 50px;
+}
+
+
+.sobre-conteudo {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  background-color: aliceblue;
+  border-radius: 25px;
+}
+
+/* TEXTO */
+.sobre-texto {
+  flex: 1;
+}
+
+.sobre-texto h2 {
+  text-align: center;
+  font-size: 35px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-weight: bolder;
+  color: var(--marrom-escuro);
+  margin-top: -60px;   /* puxa pra cima */
+  margin-bottom: 20px;
+  transition: all 0.4s ease;
+
+}
+.sobre-texto h2:hover{
+    color: var(--amarelo-queijo);
+  transform: scale(1.08);
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+
+}
+
+.sobre-texto h3 {
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--verde-folha);
+  text-align: center;
+}
+
+.sobre-texto p {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #333;
+  text-align: center;
+ 
+}
+
+/* IMAGEM */
+.sobre-imagem {
+  flex: 1;
+}
+
+.sobre-imagem img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  object-fit: cover;
+}
+
+/* ✅ RESPONSIVO PARA CELULAR */
+@media (max-width: 768px) {
+  .sobre-conteudo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .sobre {
+    padding: 30px 20px;
+   
+  }
+
+  .sobre-texto h2 {
+    font-size: 26px;
+  }
+}
+footer{
+    background-color: var(--amarelo-queijo);
+    border-radius: 15px;
+    box-shadow: #555;
+}
+.final p{
+    text-align: center;
+    font-weight: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: large;
+    padding: 30px;
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="top-header">
+      <h1 class="logo">Mineiríssimo</h1>
+
+      <nav class="menu">
+        <a href="#">Início</a>
+        <a href="#">Cardápio</a>
+        <a href="#">Sobre</a>
+        <a href="#">Contato</a>
+      </nav>
+
+      <button class="btn-pedido">Peça agora</button>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner">
+    <div class="banner-texto">
+      <span class="preco">A partir de R$ 19,90</span>
+      <h2>Mineiríssimo</h2>
+      <p>O verdadeiro sabor de Minas<br>feito no fogão a lenha.</p>
+      <button class="btn-banner">Ver Cardápio</button>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO COM 8 CARDS -->
+  <section class="cardapio">
+    <h2>Nosso Cardápio Salgado</h2>
+    <div class="itens-cardapio">
+      <!-- Card 1 -->
+      <div class="item">
+        <img src="imagens/FEIJAO-TROPEIRA.jpg" alt="Feijão Tropeiro">
+        <h3>Feijão Tropeiro</h3>
+        <p>Feijão, farinha, bacon, linguiça e temperos típicos mineiros.</p>
+        <span class="preco">R$ 19,90</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="item">
+        <img src="imagens/tutu-de-feijao-jpg.jpg" alt="Tutu de Feijão">
+        <h3>Tutu de Feijão</h3>
+        <p>Feijão batido com farinha, temperos e acompanhamentos tradicionais.</p>
+        <span class="preco">R$ 22,90</span>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="item">
+        <img src="imagens/frango-com-quiabo-1.jpg" alt="Frango com Quiabo">
+        <h3>Frango com Quiabo</h3>
+        <p>Frango caipira cozido com quiabo e temperos caseiros.</p>
+        <span class="preco">R$ 24,90</span>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="item">
+        <img src="imagens/pao-queijo-jpg.jpg" alt="Pão de Queijo">
+        <h3>Pão de Queijo</h3>
+        <p>Pão de queijo quentinho feito com queijo minas artesanal.</p>
+        <span class="preco">R$ 12,90</span>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="item">
+        <img src="imagens/Leitao-a-Bairrada.png" alt="Leitão Assado">
+        <h3>Leitão Assado</h3>
+        <p>Leitão temperado e assado no forno, servido com molho especial.</p>
+        <span class="preco">R$ 28,90</span>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="item">
+        <img src="imagens/Virado-a-Mineira-jpg.webp" alt="Virado à Mineira">
+        <h3>Virado à Mineira</h3>
+        <p>Arroz, feijão, torresmo, couve refogada e ovo frito.</p>
+        <span class="preco">R$ 21,90</span>
+      </div>
+
+      <!-- Card 7 -->
+      <div class="item">
+        <img src="imagens/torresmo-jpg.jpg" alt="Torresmo">
+        <h3>Torresmo Crocante</h3>
+        <p>Pedaços de porco temperados e fritos até ficarem crocantes.</p>
+        <span class="preco">R$ 15,90</span>
+      </div>
+
+      <!-- Card 8 -->
+      <div class="item">
+        <img src="imagens/polenta-jpg.jpg" alt="Polenta Frita">
+        <h3>Polenta Frita</h3>
+        <p>Polenta douradinha e crocante, servida com molho de alho e ervas.</p>
+        <span class="preco">R$ 18,90</span>
+      </div>
+    </div>
+  </section>
+  <section class="doce">
+  <h2>Nosso Cardápio Doce</h2>
+  <div class="itens-cardapio">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="imagens/doce-de-leite-facil.jpg" alt="Doce de Leite">
+      <h3>Doce de Leite</h3>
+      <p>Leite e açúcar cozidos até virar um doce cremoso e tradicional.</p>
+      <span class="preco">R$ 14,90</span>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="imagens/Queijadinha-1024x768.jpg" alt="Queijadinha">
+      <h3>Queijadinha</h3>
+      <p>Doce feito com coco ralado, queijo minas e leite condensado.</p>
+      <span class="preco">R$ 9,90</span>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="imagens/fuba.jpg" alt="Bolo de Fubá">
+      <h3>Bolo de Fubá</h3>
+      <p>Clássico bolo de fubá macio, aromatizado com erva-doce.</p>
+      <span class="preco">R$ 12,90</span>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <img src="imagens/pudim.jpg" alt="Pudim de Leite">
+      <h3>Pudim de Leite</h3>
+      <p>Pudim cremoso de leite condensado com calda de caramelo.</p>
+      <span class="preco">R$ 15,90</span>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="card">
+      <img src="imagens/cocada-jpg.avif" alt="Cocada">
+      <h3>Cocada</h3>
+      <p>Doce de coco ralado, preparado com açúcar caramelizado.</p>
+      <span class="preco">R$ 8,90</span>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="card">
+      <img src="imagens/bolo-de-milho.jpg" alt="Bolo de Milho">
+      <h3>Bolo de Milho</h3>
+      <p>Bolo úmido de milho verde, tradicional da culinária mineira.</p>
+      <span class="preco">R$ 13,90</span>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="card">
+      <img src="imagens/doce-couve.jpg" alt="Doce de Couve">
+      <h3>Doce de Couve</h3>
+      <p>Doce típico mineiro feito com couve, açúcar e especiarias.</p>
+      <span class="preco">R$ 11,90</span>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="card">
+      <img src="imagens/bolinho-de-chuva.png" alt="Bolinho de Chuva">
+      <h3>Bolinho de Chuva</h3>
+      <p>Bolinho frito polvilhado com açúcar e canela, crocante e fofinho.</p>
+      <span class="preco">R$ 10,90</span>
+    </div>
+  </div>
+</section>
+<article class="sobre">
+  <div class="sobre-conteudo">
+
+    <div class="sobre-texto">
+      <h2>Sobre o Mineiríssimo</h2>
+
+      <p>
+        O Mineiríssimo nasceu para levar até você o verdadeiro sabor da culinária
+        mineira, feito com carinho, tradição e aquele tempero especial de comida
+        caseira no fogão a lenha. Aqui, cada prato é preparado com ingredientes
+        selecionados e muito amor.
+      </p>
+
+      <h3>Funcionamento</h3>
+      <p>Segunda a Sexta: 11h às 22h</p>
+      <p>Sábado e Domingo: 11h às 23h</p>
+
+      <h3>Endereço</h3>
+      <p>Rua das Delícias, 123 – Centro</p>
+      <p>Ribeirão Pires – SP</p>
+
+      <h3>Contato</h3>
+      <p>📞 (11) 99999-9999</p>
+      <p>📧 contato@mineirissimo.com</p>
+
+      <h3>Redes Sociais</h3>
+      <p>Instagram | Facebook | WhatsApp</p>
+    </div>
+
+    <!-- ✅ A IMAGEM ENTRA EXATAMENTE AQUI -->
+    <div class="sobre-imagem">
+      <img src="imagens/restaurante-jpg.jpg" alt="Ambiente do restaurante Mineiríssimo">
+    </div>
+
+
+  </div>
+</article>
+<footer>
+<div class="final">
+    <p>© 2025 Mineiríssimo — sabor que vem de Minas</p>
+</div>
+
+</footer>
+
+</body>
+</html>
+
+</body>
+</html>
+</body>
+</html>
+    
